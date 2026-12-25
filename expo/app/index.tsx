@@ -1,6 +1,5 @@
-import { useState, type ComponentProps } from "react";
-import { Alert, Linking, Pressable, ScrollView, View } from "react-native";
-import { Image } from "expo-image";
+import { useState } from "react";
+import { Alert, Image, Linking, Pressable, ScrollView, View, type ImageSourcePropType } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SymbolView } from "expo-symbols";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,7 +19,7 @@ import hillsidePanelInstallation from "../assets/hillside-panel-installation.png
 import solarHomeCollage from "../assets/solar-home-collage.png";
 import solarFieldPanels from "../assets/solar-field-panels.png";
 
-type PhotoSource = NonNullable<ComponentProps<typeof Image>["source"]>;
+type PhotoSource = ImageSourcePropType;
 
 const PHONE = "+918894903174";
 const WHATSAPP = "918894903174";
@@ -46,6 +45,30 @@ function SectionTitle({ kicker, title, copy }: { kicker: string; title: string; 
       <Text className="mb-2 text-[10px] font-bold tracking-[2px] text-primary">{kicker}</Text>
       <Text className="text-[25px] font-semibold leading-[31px] tracking-[-0.7px] text-foreground">{title}</Text>
       {copy ? <Text className="mt-2 text-[14px] leading-[21px] text-muted-foreground">{copy}</Text> : null}
+    </View>
+  );
+}
+
+function SolarPhoto({
+  source,
+  accessibilityLabel,
+  className,
+  transition = 180,
+}: {
+  source: PhotoSource;
+  accessibilityLabel?: string;
+  className: string;
+  transition?: number;
+}) {
+  return (
+    <View className={className}>
+      <Image
+        source={source}
+        resizeMode="cover"
+        accessibilityLabel={accessibilityLabel}
+        accessible={Boolean(accessibilityLabel)}
+        className="h-full w-full"
+      />
     </View>
   );
 }
@@ -100,7 +123,7 @@ function ServiceRow({
       className="min-h-[86px] flex-row items-center gap-3 border-b border-border py-3 active:bg-secondary/60"
       onPress={() => void whatsapp(message)}
     >
-      <Image source={image} contentFit="cover" transition={160} className="h-[62px] w-[66px] rounded-control" />
+      <SolarPhoto source={image} className="relative h-[62px] w-[66px] shrink-0 rounded-control" transition={160} />
       <View className="min-w-0 flex-1">
         <Text className="text-[9px] font-bold tracking-[1.4px] text-primary">{number}</Text>
         <Text className="mt-1 text-[15px] font-semibold text-foreground">{title}</Text>
@@ -125,7 +148,7 @@ function PackageBlock({
   const colors = useThemeColors();
   return (
     <View className="overflow-hidden rounded-card bg-card">
-      <Image source={image} contentFit="cover" transition={200} className="h-[142px] w-full" />
+      <SolarPhoto source={image} className="relative h-[142px] w-full" transition={200} />
       <View className="px-4 pb-4 pt-3">
         <Text className="text-[23px] font-bold tracking-[-0.7px] text-foreground">{capacity}</Text>
         <View className="mt-3 flex-row gap-3">
@@ -220,7 +243,7 @@ export default function SolarSolutionsScreen() {
           </View>
 
           <View className="relative mt-5 h-[178px] overflow-hidden rounded-card bg-forest">
-            <Image source={solanHillsideSolar} contentFit="cover" transition={220} accessibilityLabel="Solar panels on a rooftop with the Himachal hills beyond" className="absolute inset-0 h-full w-full" />
+            <SolarPhoto source={solanHillsideSolar} accessibilityLabel="Solar panels on a rooftop with the Himachal hills beyond" className="absolute inset-0" transition={220} />
             <View className="absolute inset-0 bg-forest/70" />
             <View className="absolute bottom-0 left-0 right-0 p-4">
               <Text className="text-[9px] font-bold tracking-[1.8px] text-primary-foreground/80">SBC SOLAR · KOTLANALA</Text>
@@ -366,7 +389,7 @@ function ProductLine({ icon, title, detail, image }: { icon: Parameters<typeof s
   const colors = useThemeColors();
   return (
     <View className="min-h-[76px] flex-row items-center gap-3 border-b border-border px-3 py-3">
-      {image ? <Image source={image} contentFit="cover" transition={150} className="h-[49px] w-[53px] rounded-control" /> : <View className="h-[49px] w-[53px] items-center justify-center rounded-control bg-secondary"><SymbolView {...symbolProps(icon)} size={19} tintColor={colors.primary} /></View>}
+      {image ? <SolarPhoto source={image} className="relative h-[49px] w-[53px] shrink-0 rounded-control" transition={150} /> : <View className="h-[49px] w-[53px] items-center justify-center rounded-control bg-secondary"><SymbolView {...symbolProps(icon)} size={19} tintColor={colors.primary} /></View>}
       <View className="min-w-0 flex-1"><Text className="text-[13px] font-semibold text-foreground">{title}</Text><Text className="mt-1 text-[10px] leading-[15px] text-muted-foreground">{detail}</Text></View>
     </View>
   );
@@ -377,7 +400,7 @@ function BrandPill({ children }: { children: string }) {
 }
 
 function GalleryPhoto({ source, label }: { source: PhotoSource; label: string }) {
-  return <View className="w-[172px] overflow-hidden rounded-card bg-card"><Image source={source} contentFit="cover" transition={180} className="h-[132px] w-full" /><Text className="px-3 py-3 text-[11px] font-semibold text-foreground">{label}</Text></View>;
+  return <View className="w-[172px] overflow-hidden rounded-card bg-card"><SolarPhoto source={source} className="relative h-[132px] w-full" transition={180} /><Text className="px-3 py-3 text-[11px] font-semibold text-foreground">{label}</Text></View>;
 }
 
 function SocialLink({ title, url }: { title: string; url: string }) {
