@@ -8,7 +8,7 @@ declare module "*.css";
 
 // Metro resolves image imports to asset sources; expo/types ships no declarations for them.
 declare module "*.png" {
-  const source: import("react-native").ImageSourcePropType;
+  const source: number;
   export default source;
 }
 declare module "*.jpg" {

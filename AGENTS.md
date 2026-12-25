@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project-owned conventions
+- Keep the public brochure in `src/` (TanStack Start) and the iPhone/Android app in `expo/`; both are stateless and use direct local PNG imports for the supplied solar photos, never generated image manifests.

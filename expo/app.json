@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
-    "slug": "p72dc04ea99cf41b4ba2c1b27bd430f79",
+    "name": "SBC Solar",
+    "slug": "sbc-solar",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "p72dc04ea99cf41b4ba2c1b27bd430f79",
+    "scheme": "sbsolar",
     "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.p72dc04ea99cf41b4ba2c1b27bd430f79"
+      "bundleIdentifier": "in.sbsolar.solan"
     },
     "web": {
       "bundler": "metro",
@@ -27,7 +27,7 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.p72dc04ea99cf41b4ba2c1b27bd430f79"
+      "package": "in.sbsolar.solan"
     }
   }
 }
